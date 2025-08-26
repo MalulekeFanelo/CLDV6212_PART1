@@ -1,0 +1,45 @@
+﻿@model ABCRetailers.Models.Product
+
+<h2>Edit Product</h2>
+
+<form asp-controller="Product" asp-action="Edit" method="post" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" name="id" value="@Model.ProductId" />
+
+    <div class="mb-3">
+        <label asp-for="ProductName"></label>
+        <input asp-for="ProductName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Price"></label>
+        <input asp-for="Price" class="form-control" step="0.01" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="StockAvailable"></label>
+        <input asp-for="StockAvailable" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Current Image</label><br />
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" width="100" class="img-thumbnail" />
+        }
+    </div>
+
+    <div class="mb-3">
+        <label>Change Image</label>
+        <input type="file" name="ImageFile" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

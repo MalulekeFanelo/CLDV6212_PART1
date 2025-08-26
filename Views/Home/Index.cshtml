@@ -1,0 +1,52 @@
+﻿@model ABCRetailers.Models.ViewModels.HomeViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<div class="text-center mb-4">
+    <h1>Welcome to ABC Retailers</h1>
+    <p class="lead">Manage customers, products, and orders efficiently</p>
+</div>
+
+<div class="row text-center mb-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <i class="fa fa-users fa-2x mb-2 text-primary"></i>
+                <h4>@Model.CustomerCount Customers</h4>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <i class="fa fa-box fa-2x mb-2 text-success"></i>
+                <h4>@Model.ProductCount Products</h4>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <i class="fa fa-shopping-cart fa-2x mb-2 text-danger"></i>
+                <h4>@Model.OrderCount Orders</h4>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3 class="mb-3">Featured Products</h3>
+<div class="row">
+    @foreach (var product in Model.FeaturedProducts)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <img src="@product.ImageUrl" class="card-img-top" alt="@product.ProductName" />
+                <div class="card-body">
+                    <h5>@product.ProductName</h5>
+                    <p>@product.Description</p>
+                    <span class="badge bg-success">$@product.Price</span>
+                </div>
+            </div>
+        </div>
+    }
+</div>

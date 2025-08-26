@@ -1,0 +1,38 @@
+﻿@model ABCRetailers.Models.FileUploadModel
+
+<h2>Upload Payment Proof</h2>
+
+<div class="alert alert-info">
+    Please upload your proof of payment. Accepted file types: PDF, JPG, PNG. Maximum size: 5MB.
+</div>
+
+<form asp-action="Index" method="post" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label asp-for="ProofFile" class="form-label"></label>
+        <input asp-for="ProofFile" type="file" class="form-control" />
+        <span asp-validation-for="ProofFile" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="OrderId" class="form-label"></label>
+        <input asp-for="OrderId" class="form-control" />
+        <span asp-validation-for="OrderId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CustomerName" class="form-label"></label>
+        <input asp-for="CustomerName" class="form-control" />
+        <span asp-validation-for="CustomerName" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Upload</button>
+</form>
+
+@if (ViewBag.Message != null)
+{
+    <div class="alert alert-success mt-3">
+        @ViewBag.Message
+    </div>
+}

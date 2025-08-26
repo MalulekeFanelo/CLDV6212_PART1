@@ -1,0 +1,80 @@
+﻿@model ABCRetailers.Models.ViewModels.OrderCreateViewModel
+
+@{
+    ViewData["Title"] = "Create Order";
+}
+
+<h2>Create Order</h2>
+
+<form asp-action="Create" method="post" class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="CustomerId" class="form-label">Customer</label>
+        <select asp-for="CustomerId"
+                asp-items="@(Model.Customers != null && Model.Customers.Any()
+                                ? new SelectList(Model.Customers, "CustomerId", "Name")
+                                : new List<SelectListItem>())"
+                class="form-select">
+            <option value="">-- Select Customer --</option>
+        </select>
+        <span asp-validation-for="CustomerId" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="ProductId" class="form-label">Product</label>
+        <select asp-for="ProductId"
+                asp-items="@(Model.Products != null && Model.Products.Any()
+                                ? new SelectList(Model.Products, "ProductId", "ProductName")
+                                : new List<SelectListItem>())"
+                class="form-select" id="productSelect">
+            <option value="">-- Select Product --</option>
+        </select>
+        <span asp-validation-for="ProductId" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="Quantity" class="form-label"></label>
+        <input asp-for="Quantity" class="form-control" id="quantityInput" />
+        <span asp-validation-for="Quantity" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="Status" class="form-label"></label>
+        <select asp-for="Status" class="form-select">
+            <option value="Pending">Pending</option>
+            <option value="Processing">Processing</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+        </select>
+        <span asp-validation-for="Status" class="text-danger"></span>
+    </div>
+
+    
+
+    <div class="col-12">
+        <button type="submit" class="btn btn-success">Create Order</button>
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </div>
+</form>
+
+@section Scripts {
+    <script>
+        const products = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Products));
+
+        document.getElementById("quantityInput").addEventListener("input", calculateTotal);
+        document.getElementById("productSelect").addEventListener("change", calculateTotal);
+
+        function calculateTotal() {
+            const quantity = parseInt(document.getElementById("quantityInput").value) || 0;
+            const productId = document.getElementById("productSelect").value;
+            const product = products.find(p => p.productId === productId);
+
+            let total = 0;
+            if (product && quantity > 0) {
+                total = product.price * quantity;
+            }
+
+            document.getElementById("totalPriceDisplay").value = "$" + total.toFixed(2);
+            document.getElementById("totalPrice").value = total;
+        }
+    </script>
+}
